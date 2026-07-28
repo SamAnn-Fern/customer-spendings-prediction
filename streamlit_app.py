@@ -35,10 +35,39 @@ Predict how much customers spend based on their information.
 </p>
 """, unsafe_allow_html=True)
 
+st.markdown("""
+<style>
+
+/* Active track (filled part) */
+.stSlider div[data-baseweb="slider"] > div > div:first-child {
+    background-color: limegreen;
+}
+
+/* Inactive track (unfilled part) */
+.stSlider div[data-baseweb="slider"] > div > div:nth-child(2) {
+    background-color: white;
+}
+
+/* Slider thumb (circle) */
+.stSlider div[data-baseweb="slider"] [role="slider"] {
+    background-color: royalblue;
+    border: 2px solid royalblue;
+}
+
+/* Number above the slider */
+.stSlider div[data-testid="stThumbValue"] {
+    color: royalblue;
+    font-weight: bold;
+}
+</style>
+""", unsafe_allow_html=True)
+
+
+
 # Define the input options
 genders = ['Male', 'Female']
-cities = ['Singapore', 'Tokyo', 'New York']
-membership_types = ['Silver', 'Gold', 'Platinum']
+cities = ['New York', 'Los Angeles', 'Chicago', 'San Francisco', 'Miami', 'Houston']
+membership_types = ['Gold', 'Silver', 'Bronze']
 satisfaction_levels = ['Unsatisfied', 'Neutral', 'Satisfied']
 
 
@@ -88,6 +117,31 @@ h5 {
 
 </style>
 """, unsafe_allow_html=True)
+
+st.markdown(
+    """
+    <style>
+    /* Active track (filled part) */
+    .stSlider div[data-baseweb="slider"] > div > div:first-child {
+        background-color: limegreen !important;
+    }
+
+    /* Inactive track (unfilled part) */
+    .stSlider div[data-baseweb="slider"] > div > div:nth-child(2) {
+        background-color: limegreen !important;
+    }
+
+    /* Slider thumb (the circle) */
+    .stSlider div[data-baseweb="slider"] > div > div > div {
+        background-color: limegreen !important;
+        border: 2px solid green !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+
 
 with st.container(border=True):
 
