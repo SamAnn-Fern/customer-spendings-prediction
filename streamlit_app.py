@@ -22,6 +22,7 @@ st.markdown("""
     color: royalblue;
     font-size: 50px;
     font-weight: bold;
+    margin-bottom: 5px;
 ">
 Customer Spending Predictor
 </h1>
@@ -29,38 +30,46 @@ Customer Spending Predictor
 <p style="
     color: dimgrey;
     font-size: 20px;
-    margin-top: 5px;
+    margin-top: 0px;
 ">
 Predict how much customers spend based on their information.
 </p>
 """, unsafe_allow_html=True)
 
-st.markdown("""
-<style>
+with st.sidebar:
 
-/* Active track (filled part) */
-.stSlider div[data-baseweb="slider"] > div > div:first-child {
-    background-color: limegreen;
-}
+    st.markdown("""
+    <div style="
+        background-color: royalblue;
+        color: white;
+        padding: 18px;
+        border-radius: 12px;
+    ">
 
-/* Inactive track (unfilled part) */
-.stSlider div[data-baseweb="slider"] > div > div:nth-child(2) {
-    background-color: white;
-}
+    <h3 style="color:white;">About this Predictor</h3>
 
-/* Slider thumb (circle) */
-.stSlider div[data-baseweb="slider"] [role="slider"] {
-    background-color: royalblue;
-    border: 2px solid royalblue;
-}
+    <b>Model</b><br>
+    Random Forest<br><br>
 
-/* Number above the slider */
-.stSlider div[data-testid="stThumbValue"] {
-    color: royalblue;
-    font-weight: bold;
-}
-</style>
-""", unsafe_allow_html=True)
+    <b>Dataset</b><br>
+    Customer Shopping Trends Dataset<br><br>
+
+    <b>Prediction</b><br>
+    Estimated Customer Spending<br><br>
+
+    <b>Input Features</b><br>
+    • Gender<br>
+    • Age<br>
+    • City<br>
+    • Membership Type<br>
+    • Satisfaction Level<br>
+    • Items Purchased<br>
+    • Average Rating<br>
+    • Days Since Last Purchase<br>
+    • Discount Applied
+
+    </div>
+    """, unsafe_allow_html=True)
 
 
 
@@ -70,25 +79,6 @@ cities = ['New York', 'Los Angeles', 'Chicago', 'San Francisco', 'Miami', 'Houst
 membership_types = ['Gold', 'Silver', 'Bronze']
 satisfaction_levels = ['Unsatisfied', 'Neutral', 'Satisfied']
 
-
-# User inputs
-st.markdown("""
-<h2 style="
-    color: darkblue;
-    font-size: 40px;
-    font-weight: bold;
-">
-Prediction Configuration
-</h2>
-
-<p style="
-    color: dimgray;
-    font-size: 16px;
-    margin-bottom: 25px;
-">
-Enter the customer's information to predict their spending.
-</p>
-""", unsafe_allow_html=True)
 
 st.markdown("""
 <style>
@@ -110,46 +100,30 @@ h5 {
     color: darkblue;
 }
 
-/* Slider active track */
-.stSlider div[data-baseweb="slider"] > div > div:first-child {
-    background-color: limegreen;
-}
-
 </style>
 """, unsafe_allow_html=True)
-
-st.markdown(
-    """
-    <style>
-    /* Active track (filled part) */
-    .stSlider div[data-baseweb="slider"] > div > div:first-child {
-        background-color: limegreen !important;
-    }
-
-    /* Inactive track (unfilled part) */
-    .stSlider div[data-baseweb="slider"] > div > div:nth-child(2) {
-        background-color: limegreen !important;
-    }
-
-    /* Slider thumb (the circle) */
-    .stSlider div[data-baseweb="slider"] > div > div > div {
-        background-color: limegreen !important;
-        border: 2px solid green !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True
-)
 
 
 
 with st.container(border=True):
 
-    col1, col2 = st.columns(2, gap="large")
+    st.markdown("""
+    <h2 style="
+        color: rgb(30,30,80);
+        font-size:38px;
+        font-weight:bold;">
+        PREDICTION CONFIGURATION
+    </h2>
+    """, unsafe_allow_html=True)
 
-    # ---------------------------
-    # Left Column - Text Boxes
-    # ---------------------------
+    st.divider()
+
+    # Three columns INSIDE the container
+    col1, col2, col3 = st.columns(3, gap="large")
+
+    # ============================
+    # COLUMN 1
+    # ============================
     with col1:
 
         gender_selected = st.selectbox(
@@ -167,63 +141,115 @@ with st.container(border=True):
             membership_types
         )
 
+    # ============================
+    # COLUMN 2
+    # ============================
+    with col2:
+
+        age_selected = st.number_input(
+            "Select Age",
+            min_value=18,
+            max_value=80,
+            value=30,
+            step=1
+        )
+
+        items_purchased = st.number_input(
+            "Number of Items Purchased",
+            min_value=0,
+            max_value=50,
+            value=5,
+            step=1
+        )
+
         satisfaction_selected = st.selectbox(
             "Satisfaction Level",
             satisfaction_levels
         )
 
-        discount_applied = st.checkbox(
-            "Discount Applied?"
-        )
+    # ============================
+    # COLUMN 3
+    # ============================
+    with col3:
 
-    # ---------------------------
-    # Right Column - Sliders
-    # ---------------------------
-    with col2:
-
-        age_selected = st.slider(
-            "Select Age",
-            min_value=18,
-            max_value=80,
-            value=30
-        )
-
-        items_purchased = st.slider(
-            "Number of Items Purchased",
+        days_since_last_purchase = st.number_input(
+            "Days Since Last Purchase",
             min_value=0,
-            max_value=50,
-            value=5
+            max_value=365,
+            value=30,
+            step=1
         )
 
-        average_rating = st.slider(
+        average_rating = st.number_input(
             "Average Rating",
             min_value=1.0,
             max_value=5.0,
             value=4.0,
-            step=0.1
+            step=0.1,
+            format="%.1f"
         )
 
-        days_since_last_purchase = st.slider(
-            "Days Since Last Purchase",
-            min_value=0,
-            max_value=365,
-            value=30
-        )
+        st.write("")
+        st.write("")
 
-    st.divider()
-
-    left, middle, right = st.columns([1, 2, 1])
-
-    with middle:
-        predict = st.button(
-            "Predict Customer Spend",
-            use_container_width=True
+        discount_applied = st.checkbox(
+            "Discount Applied?"
         )
 
     st.divider()
 
+    left, middle, right = st.columns([1.2, 1, 1.2])
 
-    # Create a DataFrame from user inputs
+
+    predict = st.button(
+    "Predict Customer Spend",
+    use_container_width=True
+)
+
+    st.markdown("""
+<style>
+
+/* Button */
+.stButton > button {
+    background-color: white;
+    color: royalblue;
+    border: 2px solid royalblue;
+    border-radius: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    height: 55px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.stButton > button:hover {
+    background-color: royalblue;
+    color: white;
+    border: 2px solid royalblue;
+}
+
+/* When clicked */
+.stButton > button:active {
+    background-color: royalblue;
+    color: white;
+}
+
+/* Keep keyboard focus blue as well */
+.stButton > button:focus {
+    background-color: royalblue;
+    color: white;
+    border: 2px solid royalblue;
+    box-shadow: none;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+if predict:
+
+    # ============================
+    # Create DataFrame
+    # ============================
     df_input = pd.DataFrame({
         "Gender": [gender_selected],
         "Age": [age_selected],
@@ -236,22 +262,103 @@ with st.container(border=True):
         "Satisfaction Level": [satisfaction_selected]
     })
 
-    # Map Satisfaction Level to numeric
-    mapping = {"Unsatisfied": 0, "Neutral": 1, "Satisfied": 2}
-    df_input["Satisfaction Numeric"] = df_input["Satisfaction Level"].map(mapping)
+    # ============================
+    # Convert Satisfaction Level
+    # ============================
+    mapping = {
+        "Unsatisfied": 0,
+        "Neutral": 1,
+        "Satisfied": 2
+    }
 
-    # One-hot encode categorical features
-    df_input = pd.get_dummies(df_input, 
-                              columns=["Gender", "City", "Membership Type"], 
-                              drop_first=True)
+    df_input["Satisfaction Numeric"] = (
+        df_input["Satisfaction Level"].map(mapping)
+    )
 
-    # Apply log transforms
-    df_input["ItemsPurchased_log"] = np.log1p(df_input["Items Purchased"])
-    df_input["DaysSinceLastPurchase_log"] = np.log1p(df_input["Days Since Last Purchase"])
+    # ============================
+    # One-hot encode categorical variables
+    # ============================
+    df_input = pd.get_dummies(
+        df_input,
+        columns=["Gender", "City", "Membership Type"],
+        drop_first=True
+    )
 
-    # Align with training features
-    df_input = df_input.reindex(columns=model.feature_names_in_, fill_value=0)
+    # ============================
+    # Feature Engineering
+    # ============================
+    df_input["ItemsPurchased_log"] = np.log1p(
+        df_input["Items Purchased"]
+    )
 
+    df_input["DaysSinceLastPurchase_log"] = np.log1p(
+        df_input["Days Since Last Purchase"]
+    )
+
+    # ============================
+    # Match model features
+    # ============================
+    df_input = df_input.reindex(
+        columns=model.feature_names_in_,
+        fill_value=0
+    )
+
+    # ============================
     # Predict
+    # ============================
     y_pred = model.predict(df_input)[0]
-    st.success(f"Predicted Total Spend: ${y_pred:,.2f}")
+
+    # ============================
+    # Display Prediction
+    # ============================
+    st.success(f" Predicted Total Spend: ${y_pred:,.2f}")
+
+    st.metric(
+        label="Predicted Customer Spending",
+        value=f"${y_pred:,.2f}"
+    )
+
+    st.markdown("### Spending Analysis")
+    st.caption("Interpretation of the predicted customer spending.")
+
+    # ============================
+    # Spending Interpretation
+    # ============================
+    if y_pred >= 700:
+
+        st.success("""
+        **High Spending Customer**
+
+        This customer is predicted to have **high spending potential**.
+
+        Recommended actions:
+        - Offer premium products.
+        - Recommend more memberships.
+        - Provide more rewards.
+        """)
+
+    elif y_pred >= 500:
+
+        st.info("""
+        **Moderate Spending Customer**
+
+        This customer is predicted to have **moderate spending potential**.
+
+        Recommended actions:
+        - Recommend popular products.
+        - Send personalized promotions.
+        - Encourage repeated purchases.
+        """)
+
+    else:
+
+        st.warning("""
+        **Low Spending Customer**
+
+        This customer is predicted to have **lower spending potential**.
+
+        Recommended actions:
+        - Offer discounts.
+        - Provide more vouchers.
+        - Promote seasonal sales.
+        """)
